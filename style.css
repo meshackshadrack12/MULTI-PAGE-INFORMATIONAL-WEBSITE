@@ -1,0 +1,538 @@
+/* ==========================================================================
+   Design System & Style Rules for "Education: A Global Perspective"
+   ========================================================================== */
+
+/* Import Google Fonts - Scholarly Playfair Display & Readable Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap');
+
+/* CSS Variables for Brand Colors, Typography, and Spacing */
+:root {
+    /* Color Palette */
+    --primary-color: #0f172a;       /* Deep Slate Blue (Main brand / Dark UI) */
+    --primary-light: #1e293b;     /* Slate Blue (Secondary dark elements) */
+    --accent-gold: #d97706;       /* Warm Amber/Gold (Highlight, active states) */
+    --accent-teal: #0f766e;       /* Deep Teal (Call to Actions, primary buttons) */
+    --accent-teal-light: #ccfbf1; /* Soft Teal tint for callouts/aside boxes */
+    --bg-light: #f8fafc;          /* Light Off-white for general background */
+    --bg-card: #ffffff;           /* Clean white for content container cards */
+    --border-color: #e2e8f0;      /* Subtle border line color */
+    
+    /* Text Colors */
+    --text-main: #334155;         /* Charcoal Slate for readable body copy */
+    --text-muted: #64748b;        /* Medium grey for secondary details */
+    --text-white: #ffffff;        /* Pure white for dark-themed containers */
+    
+    /* Font Families */
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    
+    /* Spacing & Transitions */
+    --transition-fast: all 0.2s ease;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 12px;
+    --max-width: 1200px;
+}
+
+/* ==========================================================================
+   Base Elements Reset & Global Styling
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-main);
+    background-color: var(--bg-light);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 2rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+a {
+    color: var(--accent-teal);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+a:hover {
+    color: var(--accent-gold);
+}
+
+/* Page entrance animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* ==========================================================================
+   Structural Layout Components
+   ========================================================================== */
+
+/* Centered content wrapper */
+.container {
+    width: 90%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* Global Header and Navigation */
+header.site-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: var(--text-white);
+    padding: 1rem 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+/* Brand/Logo Design */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+    color: var(--accent-gold);
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-white);
+}
+
+/* Nav Menu Items */
+header.site-header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+header.site-header nav a {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    position: relative;
+}
+
+header.site-header nav a:hover {
+    color: var(--text-white);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+header.site-header nav a.active {
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+header.site-header nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 10px;
+    right: 10px;
+    height: 3px;
+    background-color: var(--accent-gold);
+    border-radius: 2px;
+}
+
+/* Layout Grid: Main Content + Sidebar */
+.layout-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 992px) {
+    .layout-split {
+        grid-template-columns: 2.8fr 1.2fr;
+    }
+}
+
+/* Content Area Styling */
+.main-content {
+    background-color: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* ==========================================================================
+   Home Page Specific Elements
+   ========================================================================== */
+
+/* Hero Section */
+.hero {
+    background: radial-gradient(circle at top right, var(--primary-light), var(--primary-color));
+    color: var(--text-white);
+    padding: 4.5rem 2rem;
+    text-align: center;
+    border-radius: var(--border-radius);
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    color: var(--text-white);
+    font-size: 3rem;
+    margin-bottom: 1.25rem;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: var(--accent-gold);
+    color: var(--primary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.85rem 2rem;
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.hero-btn:hover {
+    color: var(--text-white);
+    background-color: var(--accent-teal);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(15, 118, 110, 0.4);
+}
+
+/* Cards Teaser Grid */
+.teaser-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .teaser-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.teaser-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.teaser-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+    border-color: rgba(15, 118, 110, 0.3);
+}
+
+.teaser-card h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.teaser-card p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.teaser-link {
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.teaser-link::after {
+    content: '→';
+    transition: var(--transition-fast);
+}
+
+.teaser-card:hover .teaser-link::after {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Aside Sidebar Elements
+   ========================================================================== */
+aside.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.widget {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.widget-accent {
+    background-color: var(--accent-teal-light);
+    border: 1px solid rgba(15, 118, 110, 0.2);
+    color: var(--primary-color);
+}
+
+.widget h3 {
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.widget-accent h3 {
+    border-bottom-color: rgba(15, 118, 110, 0.15);
+}
+
+.stat-list {
+    list-style: none;
+}
+
+.stat-item {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.stat-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.25rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    color: var(--accent-teal);
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   About Page Specific Elements
+   ========================================================================== */
+
+/* Article Formatting */
+article {
+    margin-bottom: 2.5rem;
+}
+
+article:last-of-type {
+    margin-bottom: 0;
+}
+
+article header h3 {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-light);
+}
+
+.meta-info {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.mission-statement {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--accent-teal);
+    border-left: 4px solid var(--accent-gold);
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+/* ==========================================================================
+   Systems Page (Comparison Table, Figure & Captions)
+   ========================================================================== */
+
+/* Responsive Table Wrapper */
+.table-wrapper {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+thead {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+}
+
+th, td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgba(241, 245, 249, 0.5); /* Soft slate grey */
+}
+
+tbody tr:hover {
+    background-color: rgba(15, 118, 110, 0.05); /* Highlight on hover */
+    transition: var(--transition-fast);
+}
+
+/* Captioned Figure Elements */
+figure.content-figure {
+    margin: 2rem 0;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+figure.content-figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+    margin: 0 auto 1rem auto;
+}
+
+figcaption {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-muted);
+    padding: 0 1rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Global Footer Section
+   ========================================================================== */
+footer.site-footer {
+    background-color: var(--primary-color);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 3rem 0;
+    margin-top: auto;
+    border-top: 5px solid var(--accent-gold);
+    font-size: 0.9rem;
+}
+
+footer.site-footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    footer.site-footer .container {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+footer.site-footer nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+footer.site-footer nav a {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+footer.site-footer nav a:hover {
+    color: var(--text-white);
+}
+
+.footer-info p {
+    margin-bottom: 0.5rem;
+}
